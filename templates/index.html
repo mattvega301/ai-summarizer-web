@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Summarizer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        p.subtitle {
+            color: #666;
+            margin-bottom: 24px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            resize: vertical;
+            background: white;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #555;
+        }
+
+        button {
+            margin-top: 12px;
+            padding: 12px 28px;
+            background: #222;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #444;
+        }
+
+        .result {
+            margin-top: 36px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 24px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .result h2 {
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #111;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI Summarizer</h1>
+        <p class="subtitle">Paste any text and get a clean summary with key points.</p>
+
+        <form method="POST">
+            <textarea name="text" placeholder="Paste your text here..."></textarea>
+            <br>
+            <button type="submit">Summarize</button>
+        </form>
+
+        {% if summary %}
+        <div class="result">
+            <h2>Summary</h2>
+            {{ summary }}
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
